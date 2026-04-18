@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>Nexus Copilot | Enterprise Executive</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.39.0/build/stlite.css"
+    />
+    <style>
+      /* Quick hack to make the loading screen look premium */
+      #root:empty {
+        background: #050505;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #14b8a6;
+        font-family: 'JetBrains Mono', monospace;
+      }
+      #root:empty::after {
+        content: "INITIALIZING NEURAL NEXUS...";
+        letter-spacing: 0.2em;
+        animation: pulse 2s infinite alternate;
+      }
+      @keyframes pulse {
+        from { opacity: 0.4; }
+        to { opacity: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.39.0/build/stlite.js"></script>
+    <script>
+      stlite.mount(
+        {
+          requirements: ["streamlit", "requests", "plotly", "streamlit-lottie"],
+          entrypoint: "app.py",
+          files: {
+            "app.py": {
+              url: "app.py",
+            },
+          },
+        },
+        document.getElementById("root")
+      );
+    </script>
+  </body>
+</html>

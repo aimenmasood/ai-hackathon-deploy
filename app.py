@@ -680,7 +680,8 @@ if analyze_clicked:
             )
 
         try:
-            response = requests.post("http://127.0.0.1:8000/analyze", json=payload, timeout=90)
+            # Pointing to the live Vercel backend instead of localhost
+            response = requests.post("https://opportunity-inbox-copilot-alpha.vercel.app/analyze", json=payload, timeout=90)
             response.raise_for_status()
             opportunities = response.json()
 
